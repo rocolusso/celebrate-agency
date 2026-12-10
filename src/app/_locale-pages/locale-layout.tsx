@@ -5,6 +5,7 @@ import Script from 'next/script';
 import '../globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import FloatingCallButton from '@/components/layout/FloatingCallButton';
 import { getDictionary, LOCALE_META, type Locale } from '@/lib/i18n';
 import { fontVariableClasses } from '@/lib/fonts';
 
@@ -36,6 +37,7 @@ export default async function LocaleLayoutContent({
         <Navbar locale={locale} dict={dict} />
         {children}
         <Footer locale={locale} dict={dict} />
+        <FloatingCallButton dict={dict} />
       </body>
     </html>
   );

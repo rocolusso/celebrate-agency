@@ -16,6 +16,9 @@
   "langSwitcher": {
     "ariaLabel": "Schimbă limba"
   },
+  "callButton": {
+    "ariaLabel": "Sună-o pe Alexandra"
+  },
   "cards": {
     "more": "Mai mult",
     "view": "Vezi"

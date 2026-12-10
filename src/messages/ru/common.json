@@ -16,6 +16,9 @@
   "langSwitcher": {
     "ariaLabel": "Сменить язык"
   },
+  "callButton": {
+    "ariaLabel": "Позвонить Александре"
+  },
   "cards": {
     "more": "Подробнее",
     "view": "Смотреть"

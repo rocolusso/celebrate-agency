@@ -1,0 +1,115 @@
+/* Floating call button (bottom-right). Ported from meddera's FloatingCallButton,
+   without the reception indicator: the pulse and the ring never switch off. */
+
+.button {
+  position: fixed;
+  right: 32px;
+  bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  border: 2px solid #00aa2d;
+  border-radius: 50%;
+  background: #00aa2d;
+  box-shadow: 0 8px 10px rgba(0, 154, 22, 0.3);
+  color: #fff;
+  text-decoration: none;
+  isolation: isolate;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+@media (max-width: 767px) {
+  .button {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 60px;
+    height: 60px;
+  }
+}
+
+.button:hover,
+.button:focus-visible {
+  background: #009626;
+  border-color: #009626;
+}
+
+.button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #00aa2d, 0 8px 10px rgba(0, 154, 22, 0.3);
+}
+
+/* Pulsing ring around the button. */
+.button::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border: 2px solid rgba(0, 170, 45, 0.35);
+  border-radius: 9999px;
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: callPulse 1400ms ease-out infinite;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4px;
+  animation: callShake 1200ms ease infinite;
+}
+
+.svg {
+  width: 32px;
+  height: 32px;
+  fill: currentColor;
+}
+
+@media (max-width: 767px) {
+  .svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* The ring keeps pulsing for everyone; only the shaking of the handset is switched off. */
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    animation: none;
+  }
+}
+
+@keyframes callPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  15% {
+    opacity: 0.55;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes callShake {
+  0% { transform: rotateZ(0deg); }
+  10% { transform: rotateZ(-30deg); }
+  20% { transform: rotateZ(15deg); }
+  30% { transform: rotateZ(-10deg); }
+  40% { transform: rotateZ(7.5deg); }
+  50% { transform: rotateZ(-6deg); }
+  60% { transform: rotateZ(5deg); }
+  70% { transform: rotateZ(-4.28571deg); }
+  80% { transform: rotateZ(3.75deg); }
+  90% { transform: rotateZ(-3.33333deg); }
+  100% { transform: rotateZ(0deg); }
+}
