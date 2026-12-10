@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
  * Locales: ro (default, no prefix) and ru (/ru prefix).
  * Routing is file-based with two root layouts, src/app/(ro) and src/app/ru;
  * each renders its own <html lang> via src/app/_locale-pages/locale-layout.tsx.
- * No middleware and no built-in Next.js i18n config.
+ * No built-in Next.js i18n config. src/proxy.ts only does geo-blocking (RU, IR).
  */
 const nextConfig: NextConfig = {
   experimental: {
